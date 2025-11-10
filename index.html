@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Nafisa 💘</title>
+  <style>
+    :root{
+      --bg:#0f0a14;           /* deep night */
+      --panel:#1a1021;        /* card background */
+      --ink:#ffeff7;          /* main text */
+      --muted:#cdb9c8;        /* secondary text */
+      --accent:#ff6b9d;       /* pink */
+      --accent-2:#ffd1e1;     /* light pink */
+      --ring: rgba(255,107,157,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #461a4b 0%, transparent 60%),
+        radial-gradient(1000px 600px at 110% 10%, #2b1033 0%, transparent 60%),
+        linear-gradient(180deg,#140b1c, #0c0711 30%, #140b1c 100%);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:24px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); border-radius:24px; padding:22px; box-shadow:0 20px 60px rgba(0,0,0,.45); backdrop-filter: blur(8px)}
+    .muted{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:10px; border:1px solid rgba(255,255,255,.14); padding:10px 16px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color:var(--ink); cursor:pointer; transition: transform .06s ease, box-shadow .2s ease; box-shadow: 0 8px 24px rgba(255,107,157,.15)}
+    .btn:hover{transform:translateY(-1px); box-shadow: 0 12px 28px rgba(255,107,157,.25)}
+    .btn.primary{background:linear-gradient(180deg, rgba(255,107,157,.85), rgba(255,107,157,.65)); color:#2b0a17; border-color: transparent}
+    .hidden{display:none}
+
+    /* ---- Gate ---- */
+    .gate{min-height:100dvh; display:grid; place-items:center; padding:24px}
+    .gate .panel{max-width:560px}
+    .gate .gif{width:180px; height:180px; border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.12); margin:-12px auto 10px; background:#201028; display:grid; place-items:center}
+    .gate .gif img, .gate .gif video{width:100%; height:100%; object-fit:cover; border:0; display:block}
+    .gate h1{font-size:clamp(22px,4vw,30px); text-align:center; margin:8px 0 12px}
+    .field{display:flex; gap:10px; margin-top:10px}
+    input[type="password"], input[type="text"]{flex:1; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:#150b1c; color:var(--ink); outline:none}
+    input[type="password"]:focus{box-shadow:0 0 0 8px var(--ring)}
+    .error{color:#ff9bb9; margin-top:10px; min-height:20px; text-align:center}
+
+    /* ---- Tabs Shell ---- */
+    header.site{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+    .logo .heart{filter: drop-shadow(0 6px 16px rgba(255,107,157,.45))}
+    nav.tabs{display:flex; gap:8px; flex-wrap:wrap}
+    .tab-btn{padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:#1a0f22; color:var(--ink); cursor:pointer}
+    .tab-btn.active{background:linear-gradient(180deg, rgba(255,107,157,.85), rgba(255,107,157,.6)); color:#2b0a17; border-color:transparent}
+
+    .screen{margin-top:14px}
+    main#app{min-height:100dvh}
+
+    /* ---- Tab 1: Confession ---- */
+    .confess{text-align:center; padding:28px 10px}
+    .confess h2{font-size:clamp(28px,5vw,40px); margin:0 0 10px}
+    .confess p{font-size:clamp(18px,3.6vw,22px)}
+    .hearts-layer{pointer-events:none; position:fixed; inset:0; overflow:hidden}
+    .heart-fall{position:absolute; top:-10vh; font-size:22px; will-change:transform,opacity}
+
+    /* ---- Tab 2: Love Note ---- */
+    .envelope-wrap{display:grid; place-items:center; padding:26px}
+    .envelope{position:relative; width:min(460px,92%); height:260px; perspective:1000px}
+    .env-body{position:absolute; inset:0; background:#ffeff7; border-radius:18px; box-shadow: inset 0 -120px 120px rgba(255,107,157,.12);}
+    .env-flap{position:absolute; inset:0; border-radius:18px; background:linear-gradient(180deg,#ffb9cf,#ff91b4); transform-origin:top; transform: rotateX(0deg); transition: transform .8s cubic-bezier(.2,.8,.2,1); clip-path: polygon(0 0,100% 0,50% 62%)}
+    .envelope.open .env-flap{transform: rotateX(180deg)}
+    .letter{position:absolute; left:6%; right:6%; top:14%; bottom:10%; background:#fffafc; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.25); padding:16px 18px; transform: translateY(26%); transition: transform .8s cubic-bezier(.2,.8,.2,1); overflow:auto; opacity:0; pointer-events:none}
+    .envelope.open .letter{transform: translateY(0%); opacity:1; pointer-events:auto}
+    .letter p{color:#000000; line-height:1.65}
+
+    /* ---- Tab 3: Gallery ---- */
+    .gallery-sections{ display:grid; gap:14px }
+    .row-singles{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px }
+    .row-triple{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px }
+    .row-us{ display:grid; grid-auto-flow: column; grid-template-rows: repeat(2, 1fr); grid-auto-columns: minmax(120px,1fr); gap:8px; overflow-x:auto; padding-bottom:4px }
+    .photo{position:relative; border-radius:16px; overflow:hidden; aspect-ratio:4/3; border:1px solid rgba(255,255,255,.1); background:#120816}
+    .photo img{width:100%; height:100%; object-fit:cover; display:block}
+    .cell{display:flex; flex-direction:column; gap:6px}
+    .group{padding:8px; display:grid; gap:8px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:16px}
+    .cap{position:relative; margin-top:4px; padding:8px 10px; font-size:14px; color:#2b0a17; background:rgba(255,209,225,.82); border-radius:10px}
+
+    /* Debug overlay */
+    .debug{position:fixed; bottom:12px; right:12px; background:rgba(0,0,0,.6); color:#fff; border:1px solid rgba(255,255,255,.15); border-radius:12px; padding:10px 12px; font-size:12px; max-width:60ch; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .debug h4{margin:0 0 6px; font-size:12px; color:#ffd1e1}
+    .debug .line{opacity:.9}
+
+    /* a11y & motion */
+    @media (prefers-reduced-motion: reduce){
+      .env-flap,.letter{transition:none}
+      .heart-fall{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- GATE -->
+  <section id="gate" class="gate">
+    <div class="panel card">
+      <div class="gif" id="gifWrap">
+        <video id="gateVideo" src="./images/bear.mp4" autoplay loop muted playsinline></video>
+      </div>
+      <h1>Who is Mash's favourite girl?</h1>
+      <div class="field">
+        <input id="answer" type="password" inputmode="text" placeholder="Type her name…" autocomplete="off" />
+        <button id="unlock" class="btn primary" type="button">Unlock</button>
+      </div>
+      <div id="gateMsg" class="error" aria-live="polite"></div>
+      <p class="muted" style="text-align:center;margin:8px 0 0">Hint: You know her the very best💕</p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <main id="app" class="hidden">
+    <div class="wrap">
+      <header class="site">
+        <div class="logo">
+          <svg class="heart" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="#ff6b9d" d="M12.1 21.35l-1.1-1.0C5.14 15.24 2 12.36 2 8.99 2 6.24 4.24 4 6.99 4c1.74 0 3.41.81 4.48 2.09A5.93 5.93 0 0 1 16 4c2.76 0 5 2.24 5 4.99 0 3.37-3.14 6.25-8.9 11.36z"/></svg>
+          <div>For <span id="herNameHdr">Nafisa</span></div>
+        </div>
+        <nav class="tabs">
+          <button class="tab-btn active" data-tab="confession" type="button">❤️ Confession</button>
+          <button class="tab-btn" data-tab="note" type="button">✉️ Love note</button>
+          <button class="tab-btn" data-tab="gallery" type="button">🖼️ Gallery</button>
+        </nav>
+      </header>
+
+      <section id="screen-confession" class="screen card">
+        <div class="confess">
+          <h2>I love you</h2>
+          <p class="muted">Words I'll never grow tired of saying</p>
+          <button id="loveBtn" class="btn primary" style="margin-top:12px" type="button">I love you too</button>
+        </div>
+      </section>
+
+      <section id="screen-note" class="screen card hidden">
+        <div class="envelope-wrap">
+          <div id="envelope" class="envelope">
+            <div class="env-body"></div>
+            <div class="env-flap"></div>
+            <article class="letter" aria-live="polite" aria-hidden="true">
+              <div id="letterText" class="muted"></div>
+            </article>
+          </div>
+          <button id="openLetter" class="btn" style="margin-top:14px" type="button">Open</button>
+        </div>
+      </section>
+
+      <section id="screen-gallery" class="screen card hidden">
+        <div class="gallery-sections" id="gallery"></div>
+      </section>
+    </div>
+    <div id="heartsLayer" class="hearts-layer" aria-hidden="true"></div>
+  </main>
+
+  <!-- Debug overlay (hidden unless ?debug=1) -->
+  <div id="dbg" class="debug hidden"><h4>Debug</h4></div>
+
+  <script>
+  // ---------------- CONFIG (edit these values) ----------------
+  const CONFIG = {
+    herName: "Nafisa",
+    passwordAnswers: ["nafisa"],
+    letter: "To my Dearest,\nI love you to the fullest. I know I am not the bestest boyfriend but I hope to become your favourite hooman, as your husband (In sha Allah). You mean the world to me and I am truly blessed, can't wait for the days ahead. My heart is full cause you're so beautiful. If I had written JB's song, I would've said, \"That's my baby, she's iconic, the prettiest girl, no doubt about it\"",
+    gallery: [
+      { base: "feet", cap: "Love your feet" },
+      { base: "goofy", cap: "Love your goofiness" },
+      { base: "mind",  cap: "Love your mind" },
+      { group: ["grew_1","grew_2","grew_3"], cap: "Love how you grew up to be the most amazing and gorgeous girl in the whole world" },
+      { group: ["Us_1","Us_2","Us_3","Us_4","Us_5","Us_6","Us_7","Us_8","Us_9","Us_10","Us_11","Us_12"],
+        cap: "Love how we became so inseparable and incapable of living without each other. Thank you for giving me a reason to live for and move forward <3" }
+    ],
+    heartsCount: 120
+  };
+  // ------------------------------------------------------------
+
+  // Elements + Debug helper
+  const gate = document.getElementById('gate');
+  const app = document.getElementById('app');
+  const answer = document.getElementById('answer');
+  const unlock = document.getElementById('unlock');
+  const gateMsg = document.getElementById('gateMsg');
+  const herNameHdr = document.getElementById('herNameHdr');
+  const dbgEl = document.getElementById('dbg');
+  const DEBUG = /[?&]debug=1/.test(location.search);
+  function dbg(msg){ if(!DEBUG) return; const line=document.createElement('div'); line.className='line'; line.textContent=msg; dbgEl.appendChild(line); dbgEl.classList.remove('hidden'); }
+
+  herNameHdr.textContent = CONFIG.herName || 'Her';
+  dbg('JS loaded');
+
+  // Normalize: strip accents, toLower, letters only
+  function norm(s){
+    return (s||'').normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g,'')
+      .toLowerCase()
+      .replace(/[^a-z]/g,'');
+  }
+
+  // Tabs: controller
+  const tabs = document.querySelectorAll('.tab-btn');
+  const screens = {
+    confession: document.getElementById('screen-confession'),
+    note: document.getElementById('screen-note'),
+    gallery: document.getElementById('screen-gallery')
+  };
+  function showTab(t){
+    Object.keys(screens).forEach(k=> screens[k].classList.toggle('hidden', k!==t));
+    tabs.forEach(b=> b.classList.toggle('active', b.dataset.tab===t));
+  }
+  // Attach both direct listeners and delegated fallback
+  tabs.forEach(btn=> btn.addEventListener('click', ()=> showTab(btn.dataset.tab)));
+  document.addEventListener('click', (e)=>{ const t=e.target.closest('.tab-btn'); if(t) showTab(t.dataset.tab); });
+  showTab('confession');
+
+  // Unlock logic
+  function tryUnlock(){
+    const v = norm(answer.value);
+    const ok = CONFIG.passwordAnswers.map(norm).includes(v);
+    dbg(`tryUnlock → input:"${answer.value}" norm:"${v}" match:${ok}`);
+    if(ok){
+      gate.classList.add('hidden');
+      app.classList.remove('hidden');
+      gateMsg.textContent = '';
+      showTab('confession');
+      window.scrollTo({top:0});
+      gate.remove();
+      setTimeout(()=>answer.value='',100);
+    } else {
+      gateMsg.textContent = 'Nope — try again (letters only, no punctuation) 💌';
+      answer.focus();
+    }
+  }
+  unlock.addEventListener('click', tryUnlock);
+  answer.addEventListener('keydown', (e)=>{ if(e.key==='Enter') tryUnlock(); });
+
+  // Confession hearts
+  const heartsLayer = document.getElementById('heartsLayer');
+  function dropHearts(){
+    const N = CONFIG.heartsCount;
+    for(let i=0;i<N;i++){
+      const span = document.createElement('span');
+      span.className = 'heart-fall';
+      span.textContent = Math.random() < .1 ? '💘' : (Math.random()<.55 ? '❤️' : '💕');
+      span.style.left = (Math.random()*100)+'%';
+      const size = 16 + Math.random()*20; span.style.fontSize = size+'px';
+      const dur = 3 + Math.random()*2; const drift = (Math.random()*2-1) * 120;
+      span.animate([
+        { transform: 'translate(0, -10vh) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${drift}px, 110vh) rotate(${Math.random()*720-360}deg)`, opacity: .95 }
+      ], { duration: dur*1000, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      heartsLayer.appendChild(span);
+      setTimeout(()=> span.remove(), dur*1000);
+    }
+  }
+  document.getElementById('loveBtn').addEventListener('click', dropHearts);
+
+  // Love Note
+  const letterText = document.getElementById('letterText');
+  letterText.innerHTML = CONFIG.letter.trim().replace(/\n/g,'<br />');
+  const envelope = document.getElementById('envelope');
+  const openLetterBtn = document.getElementById('openLetter');
+  const letterEl = document.querySelector('.letter');
+  openLetterBtn.addEventListener('click', ()=>{
+    envelope.classList.toggle('open');
+    const opened = envelope.classList.contains('open');
+    openLetterBtn.textContent = opened ? 'Close' : 'Open';
+    letterEl.setAttribute('aria-hidden', opened ? 'false' : 'true');
+  });
+
+  // Gallery helpers
+  function attachAutoExtFallback(img, base){
+    let tries = 0; const cand = ['.jpg','.jpeg','.JPG','.JPEG'];
+    function tryNext(){ if(tries>=cand.length) return; img.src = `./images/${base}${cand[tries++]}`; }
+    img.addEventListener('error', tryNext); tryNext();
+  }
+
+  // Build gallery layout exactly as requested
+  const gal = document.getElementById('gallery');
+  const singles = CONFIG.gallery.filter(x=>x.base).slice(0,3);
+  const groups  = CONFIG.gallery.filter(x=>x.group);
+  const grew = groups.find(g=>Array.isArray(g.group)&&g.group.length===3) || {group:[],cap:''};
+  const us   = groups.find(g=>Array.isArray(g.group)&&g.group.length>3)  || {group:[],cap:''};
+
+  // Row 1: singles
+  const row1 = document.createElement('div'); row1.className='row-singles';
+  singles.forEach((it,i)=>{
+    const fig=document.createElement('figure'); fig.className='cell';
+    const box=document.createElement('div'); box.className='photo';
+    const img=document.createElement('img'); attachAutoExtFallback(img,it.base); img.alt=it.cap||`Photo ${i+1}`;
+    box.appendChild(img); fig.appendChild(box);
+    if(it.cap){ const c=document.createElement('figcaption'); c.className='cap'; c.textContent=it.cap; fig.appendChild(c); }
+    row1.appendChild(fig);
+  });
+  gal.appendChild(row1);
+
+  // Row 2: grew_1..3 with one caption
+  const figGrew = document.createElement('figure'); figGrew.className='group';
+  const gridGrew = document.createElement('div'); gridGrew.className='row-triple';
+  grew.group.forEach((name,j)=>{ const w=document.createElement('div'); w.className='photo'; const img=document.createElement('img'); attachAutoExtFallback(img,name); img.alt=(grew.cap||'')+` (${j+1})`; w.appendChild(img); gridGrew.appendChild(w); });
+  figGrew.appendChild(gridGrew);
+  if(grew.cap){ const cap=document.createElement('figcaption'); cap.className='cap'; cap.textContent=grew.cap; figGrew.appendChild(cap); }
+  gal.appendChild(figGrew);
+
+  // Rows 3–4: Us_1..Us_13 in two-row mosaic with one caption
+  const figUs = document.createElement('figure'); figUs.className='group';
+  const gridUs = document.createElement('div'); gridUs.className='row-us';
+  us.group.forEach((name,j)=>{ const w=document.createElement('div'); w.className='photo'; const img=document.createElement('img'); attachAutoExtFallback(img,name); img.alt=(us.cap||'')+` (${j+1})`; w.appendChild(img); gridUs.appendChild(w); });
+  figUs.appendChild(gridUs);
+  if(us.cap){ const cap=document.createElement('figcaption'); cap.className='cap'; cap.textContent=us.cap; figUs.appendChild(cap); }
+  gal.appendChild(figUs);
+
+  // --- Console self-tests ---
+  (function selfTests(){
+    const results = [];
+    function t(name,fn){ try{ fn(); results.push({name,ok:true}); }catch(e){ results.push({name,ok:false,e}); } }
+    t("norm('Nafisa') → 'nafisa'", ()=>{ if(norm('Nafisa')!== 'nafisa') throw 0; });
+    t('norm strips punctuation', ()=>{ if(norm('  Na-fisa! ')!=='nafisa') throw 0; });
+    t('answers include Nafisa', ()=>{ if(!CONFIG.passwordAnswers.map(norm).includes('nafisa')) throw 0; });
+    t('letter newline replacement', ()=>{ const html='a\nb'.replace(/\n/g,'<br />'); if(html!=='a<br />b') throw 0; });
+    t('singles feet/goofy/mind', ()=>{ const s=CONFIG.gallery.filter(x=>x.base).slice(0,3).map(x=>x.base); ['feet','goofy','mind'].forEach(n=>{ if(!s.includes(n)) throw n; }); });
+    t('grew has 3', ()=>{ const g=CONFIG.gallery.filter(x=>x.group).find(g=>g.group.length===3); if(!g) throw 0; });
+    t('us has 12', ()=>{ const u=CONFIG.gallery.filter(x=>x.group).find(g=>g.group.length>3); if(!u||u.group.length!==12) throw 0; });
+    // Tab switching sanity
+    t('showTab switches visibility', ()=>{
+      showTab('note');
+      if(screens.note.classList.contains('hidden')) throw 'note still hidden';
+      showTab('confession');
+    });
+    console.log('%cSelf-tests for Nafisa page','font-weight:bold');
+    results.forEach(r=> console[r.ok?'log':'error'](`${r.ok?'✅':'❌'} ${r.name}${r.ok?'':(' → '+(r.e||''))}`));
+  })();
+  </script>
+</body>
+</html>
